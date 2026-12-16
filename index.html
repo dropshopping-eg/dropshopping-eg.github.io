@@ -176,7 +176,6 @@
             background-color: var(--bg-muted);
         }
 
-        /* Toast Banner */
         #toast-notice {
             position: fixed;
             bottom: 76px;
@@ -214,7 +213,6 @@
     <!-- Slim Sticky Top Bar (Compact 52px Height) -->
     <header class="slim-topbar sticky top-0 z-30 h-[52px] w-full">
         <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
-            <!-- Left: Drawer Trigger + Compact Boutique Brand -->
             <div class="flex items-center gap-2 min-w-0">
                 <button onclick="openNavLayer()" aria-label="القائمة" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-muted)] transition cursor-pointer shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -228,7 +226,6 @@
                 </div>
             </div>
 
-            <!-- Center: Compact Search Bar -->
             <div class="hidden md:flex relative flex-1 max-w-xs lg:max-w-sm mx-2">
                 <input type="text" id="top-search-input" oninput="handleSearchQuery(this.value)" placeholder="بحث سريع..." class="field-input pr-8 py-1.5 text-xs rounded-lg bg-[var(--bg-surface)]" />
                 <svg class="w-3.5 h-3.5 text-[var(--ink-secondary)] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -237,7 +234,6 @@
                 <div id="top-search-dropdown" class="hidden absolute top-full mt-1.5 inset-x-0 rounded-xl boutique-card shadow-xl p-1.5 space-y-1 max-h-72 overflow-y-auto z-50"></div>
             </div>
 
-            <!-- Right: Compact Controls (Search mobile, Theme, Orders, Cart) -->
             <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="openMobileSearchLayer()" aria-label="بحث" class="md:hidden w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-muted)] cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -265,10 +261,55 @@
         </div>
     </header>
 
+    <!-- Navigation Drawer -->
+    <aside id="nav-layer" class="fixed top-0 bottom-0 right-0 w-72 max-w-[85vw] bg-[var(--bg-surface)] z-50 translate-x-full transition-transform duration-250 p-4 flex flex-col justify-between border-l border-[var(--line-soft)]">
+        <div class="space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[var(--line-soft)]">
+                <span class="boutique-serif font-bold text-base">DROP SHOPPING</span>
+                <button onclick="closeTopLayer()" class="w-7 h-7 rounded-lg bg-[var(--bg-muted)] text-xs font-bold cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-1 text-xs font-semibold">
+                <button onclick="closeTopLayer(); selectCategory('all');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] flex items-center justify-between cursor-pointer">
+                    <span>جميع المنتجات</span><span>←</span>
+                </button>
+                <button onclick="closeTopLayer(); jumpToCatalogMode('trending');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] flex items-center justify-between cursor-pointer">
+                    <span>الأكثر رواجاً</span><span>←</span>
+                </button>
+                <button onclick="closeTopLayer(); jumpToCatalogMode('offers');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] flex items-center justify-between cursor-pointer">
+                    <span>العروض والخصومات</span><span>←</span>
+                </button>
+                <button onclick="closeTopLayer(); selectCategory('ملابس');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] flex items-center justify-between cursor-pointer">
+                    <span>ملابس</span><span>←</span>
+                </button>
+                <button onclick="closeTopLayer(); selectCategory('أحذية');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] flex items-center justify-between cursor-pointer">
+                    <span>أحذية</span><span>←</span>
+                </button>
+                <button onclick="closeTopLayer(); selectCategory('إكسسوارات');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] flex items-center justify-between cursor-pointer">
+                    <span>إكسسوارات</span><span>←</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--line-soft)] text-[11px] text-[var(--ink-secondary)]">
+            اضغط ٣ مرات على اسم المتجر لفتح لوحة الإدارة
+        </div>
+    </aside>
+
+    <!-- Mobile Search Slide-Down Bar -->
+    <div id="mobile-search-layer" class="fixed top-0 inset-x-0 bg-[var(--bg-surface)] z-50 -translate-y-full transition-transform duration-200 p-3 border-b border-[var(--line-soft)]">
+        <div class="max-w-xl mx-auto space-y-2">
+            <div class="flex items-center gap-2">
+                <input type="text" id="mobile-search-input" oninput="handleSearchQuery(this.value)" placeholder="ابحث عن منتج..." class="field-input py-2 text-xs" />
+                <button onclick="closeTopLayer()" class="px-3 py-2 rounded-xl bg-[var(--bg-muted)] text-xs font-bold cursor-pointer">إغلاق</button>
+            </div>
+            <div id="mobile-search-results" class="space-y-1 max-h-60 overflow-y-auto"></div>
+        </div>
+    </div>
+
     <!-- Main Boutique Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-7 pb-12 space-y-9 sm:space-y-11">
 
-        <!-- Clean Boutique Editorial Header + Free Shipping Bar -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             <div class="lg:col-span-8 boutique-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-4">
                 <div class="space-y-2">
@@ -277,10 +318,10 @@
                         <span>بوتيك إلكتروني • معاينة ودفع عند الاستلام</span>
                     </div>
                     <h1 class="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-                        قطع مختارة بعناية لإطلالة هادئة وأنيقة كل يوم.
+                        توقيعُكَ اليوميُّ من الفخامة الهادئة
                     </h1>
                     <p class="text-xs sm:text-sm text-[var(--ink-secondary)] max-w-2xl leading-relaxed">
-                        تصفح تشكيلتنا من الملابس، الأحذية، والإكسسوارات المرتبة بخوارزمية عرض تراعي الجودة، الخصومات، والتنوع، مع إمكانية الطلب المباشر عبر واتساب.
+                        تصفح تشكيلتنا من الملابس، الأحذية، والإكسسوارات المرتبة بخوارزمية عرض ذكية تراعي الجودة، الخصومات، والتنوع، مع إمكانية الطلب المباشر عبر واتساب.
                     </p>
                 </div>
 
@@ -291,13 +332,9 @@
                     <button onclick="jumpToCatalogMode('offers')" class="action-outline px-4 py-2 text-xs cursor-pointer">
                         العروض المتاحة
                     </button>
-                    <button onclick="shuffleDiscoveryMix()" class="action-outline px-3.5 py-2 text-xs cursor-pointer">
-                        🎲 خوارزمية الاستكشاف
-                    </button>
                 </div>
             </div>
 
-            <!-- Right Column: Free Shipping Tracker + Quick Status -->
             <div class="lg:col-span-4 boutique-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
                 <div class="space-y-2">
                     <div class="flex items-center justify-between text-xs font-bold">
@@ -321,7 +358,6 @@
             </div>
         </section>
 
-        <!-- Smart Trending Row (Ranked by Smart Trending Score) -->
         <section class="space-y-3">
             <div class="flex items-center justify-between">
                 <div>
@@ -335,7 +371,6 @@
             <div id="trending-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
         </section>
 
-        <!-- Main Catalog: Filter Bar + Sort + Products Grid -->
         <section id="catalog-section" class="space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[var(--line-soft)]">
                 <div id="category-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
@@ -362,7 +397,6 @@
 
             <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"></div>
 
-            <!-- Pagination Controls -->
             <div id="pagination-controls" class="hidden pt-3 flex items-center justify-center gap-2.5">
                 <button id="prev-page-btn" onclick="stepCatalogPage(-1)" class="action-outline px-3.5 py-1.5 text-xs cursor-pointer disabled:opacity-35">السابق</button>
                 <span id="page-indicator" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[var(--bg-muted)] tabular-num">1 / 1</span>
@@ -370,7 +404,6 @@
             </div>
         </section>
 
-        <!-- Reviews & Feedback Section -->
         <section class="boutique-card rounded-2xl p-5 sm:p-6 space-y-5">
             <div>
                 <h2 class="text-base sm:text-lg font-bold">آراء العملاء</h2>
@@ -427,115 +460,126 @@
             <span>⌂</span>
             <span>الرئيسية</span>
         </button>
-        <button onclick="openNavLayer()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold cursor-pointer">
-            <span>☰</span>
-            <span>الأقسام</span>
+        <button onclick="jumpToCatalogMode('offers')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold cursor-pointer">
+            <span>%</span>
+            <span>العروض</span>
         </button>
         <button onclick="openOrdersLayer()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold relative cursor-pointer">
-            <span id="orders-badge-mobile" class="hidden absolute -top-1 right-1 px-1 rounded-full bg-[var(--accent-brass)] text-white text-[9px] font-bold tabular-num">0</span>
+            <span id="orders-badge-mobile" class="hidden absolute -top-1 right-1 px-1 rounded-full bg-[var(--accent-brass)] text-white text-[9px] tabular-num">0</span>
             <span>◈</span>
             <span>طلباتي</span>
         </button>
         <button onclick="openCartLayer()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold relative cursor-pointer">
             <span id="cart-badge-mobile" class="hidden absolute -top-1 right-1 px-1 rounded-full bg-amber-400 text-black text-[9px] font-bold tabular-num">0</span>
-            <span>🛍</span>
+            <span>◫</span>
             <span>السلة</span>
         </button>
     </nav>
 
-    <!-- Navigation Drawer -->
-    <aside id="nav-layer" class="fixed top-0 bottom-0 right-0 w-72 max-w-[85vw] bg-[var(--bg-surface)] z-50 translate-x-full transition-transform duration-250 p-4 flex flex-col justify-between border-l border-[var(--line-soft)] overflow-y-auto">
-        <div class="space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-[var(--line-soft)]">
-                <span class="boutique-serif font-bold text-base">DROP SHOPPING</span>
-                <button onclick="closeTopLayer()" class="w-7 h-7 rounded-lg bg-[var(--bg-muted)] text-xs font-bold cursor-pointer">✕</button>
+    <!-- Full-Screen Immersive Product Detail Showcase -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden flex-col bg-[var(--bg-canvas)] overflow-y-auto">
+        <div class="slim-topbar sticky top-0 z-20 h-14 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <button onclick="closeTopLayer()" class="w-8 h-8 rounded-lg bg-[var(--bg-muted)] hover:bg-[var(--bg-surface)] border border-[var(--line-soft)] text-xs font-bold flex items-center justify-center cursor-pointer shrink-0">
+                    ✕
+                </button>
+                <span id="pm-category" class="text-xs font-bold px-2.5 py-1 rounded-md bg-[var(--bg-muted)] truncate"></span>
+                <span id="pm-sku" class="text-[11px] text-[var(--ink-secondary)] tabular-num hidden sm:inline"></span>
             </div>
-            <div class="space-y-1 text-xs font-bold">
-                <button onclick="closeTopLayer(); selectCategory('all');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] cursor-pointer">جميع المنتجات</button>
-                <button onclick="closeTopLayer(); selectCategory('trending');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] cursor-pointer">الأكثر رواجاً</button>
-                <button onclick="closeTopLayer(); selectCategory('offers');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] cursor-pointer">العروض والخصومات</button>
-                <button onclick="closeTopLayer(); selectCategory('ملابس');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] cursor-pointer">ملابس</button>
-                <button onclick="closeTopLayer(); selectCategory('أحذية');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] cursor-pointer">أحذية</button>
-                <button onclick="closeTopLayer(); selectCategory('إكسسوارات');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--bg-muted)] cursor-pointer">إكسسوارات</button>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="copyShareLink()" class="action-outline px-3 py-1.5 text-xs font-bold cursor-pointer">
+                    نسخ الرابط
+                </button>
             </div>
         </div>
-        <div class="pt-3 border-t border-[var(--line-soft)] text-[11px] text-[var(--ink-secondary)]">
-            معاينة ودفع عند الاستلام
-        </div>
-    </aside>
 
-    <!-- Mobile Search Layer -->
-    <div id="mobile-search-layer" class="fixed top-0 inset-x-0 bg-[var(--bg-surface)] z-50 -translate-y-full transition-transform duration-250 p-3 border-b border-[var(--line-soft)] space-y-2.5">
-        <div class="flex items-center gap-2">
-            <input type="text" id="mobile-search-input" oninput="handleSearchQuery(this.value)" placeholder="ابحث عن منتج..." class="field-input text-xs py-2" />
-            <button onclick="closeTopLayer()" class="px-3 py-2 rounded-xl bg-[var(--bg-muted)] text-xs font-bold cursor-pointer">إغلاق</button>
-        </div>
-        <div id="mobile-search-results" class="max-h-60 overflow-y-auto space-y-1"></div>
-    </div>
+        <div class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 lg:p-6 items-start">
+            <div class="lg:col-span-7 bg-[var(--bg-muted)] relative flex flex-col justify-between min-h-[56vh] sm:min-h-[68vh] lg:min-h-[78vh] lg:rounded-3xl border-b lg:border border-[var(--line-soft)] overflow-hidden select-none">
+                <div
+                    id="pm-photo-stage"
+                    ontouchstart="handlePmTouchStart(event)"
+                    ontouchend="handlePmTouchEnd(event)"
+                    ondblclick="togglePmStageZoom()"
+                    class="relative flex-1 w-full h-full flex items-center justify-center p-2 sm:p-5 overflow-hidden cursor-zoom-in"
+                >
+                    <img
+                        id="pm-main-img"
+                        src=""
+                        alt=""
+                        onclick="togglePmStageZoom()"
+                        class="max-h-[64vh] sm:max-h-[72vh] w-full object-contain rounded-2xl transition-transform duration-300 ease-out"
+                    />
 
-    <!-- Product Detail Modal -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        <div class="boutique-card w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl my-auto">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--line-soft)]">
-                <span class="text-xs sm:text-sm font-bold">تفاصيل المنتج</span>
-                <div class="flex items-center gap-2">
-                    <button onclick="copyShareLink()" class="action-outline px-2.5 py-1 text-[11px] font-bold cursor-pointer">نسخ الرابط</button>
-                    <button onclick="closeTopLayer()" class="w-7 h-7 rounded-lg bg-[var(--bg-muted)] text-xs font-bold cursor-pointer">✕</button>
+                    <button
+                        type="button"
+                        id="pm-prev-img-btn"
+                        onclick="event.stopPropagation(); stepPmPhoto(-1);"
+                        aria-label="الصورة السابقة"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[var(--bg-surface)]/90 text-[var(--ink-primary)] border border-[var(--line-soft)] shadow-md items-center justify-center text-sm font-bold cursor-pointer"
+                    >
+                        ›
+                    </button>
+                    <button
+                        type="button"
+                        id="pm-next-img-btn"
+                        onclick="event.stopPropagation(); stepPmPhoto(1);"
+                        aria-label="الصورة التالية"
+                        class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[var(--bg-surface)]/90 text-[var(--ink-primary)] border border-[var(--line-soft)] shadow-md items-center justify-center text-sm font-bold cursor-pointer"
+                    >
+                        ‹
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="event.stopPropagation(); togglePmStageZoom();"
+                        class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 text-white text-[11px] font-bold cursor-pointer"
+                    >
+                        <span id="pm-zoom-label">تكبير الصورة</span>
+                    </button>
                 </div>
+
+                <div id="pm-thumbs" class="flex items-center justify-center gap-2 p-2.5 bg-[var(--bg-surface)]/80 backdrop-blur-sm border-t border-[var(--line-soft)] overflow-x-auto"></div>
             </div>
 
-            <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="space-y-2.5">
-                    <div onclick="openZoomView(document.getElementById('pm-main-img').src)" class="aspect-square rounded-xl bg-[var(--bg-muted)] overflow-hidden relative cursor-zoom-in border border-[var(--line-soft)]">
-                        <img id="pm-main-img" src="" alt="" class="w-full h-full object-cover" />
-                        <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-bold">تكبير</span>
-                    </div>
-                    <div id="pm-thumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
-                </div>
+            <div class="lg:col-span-5 boutique-card lg:rounded-3xl p-4 sm:p-6 flex flex-col justify-between space-y-5 lg:sticky lg:top-20">
+                <div class="space-y-4">
+                    <h3 id="pm-title" class="text-lg sm:text-2xl font-bold leading-snug"></h3>
 
-                <div class="flex flex-col justify-between space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between text-[11px] text-[var(--ink-secondary)] font-semibold">
-                            <span id="pm-category" class="px-2 py-0.5 rounded-md bg-[var(--bg-muted)]"></span>
-                            <span id="pm-sku" class="tabular-num"></span>
-                        </div>
-                        <h3 id="pm-title" class="text-lg sm:text-xl font-bold leading-snug"></h3>
-
-                        <div class="flex items-baseline gap-2.5 p-3 rounded-xl bg-[var(--bg-muted)] tabular-num">
-                            <span id="pm-price" class="text-lg sm:text-xl font-bold"></span>
-                            <span id="pm-old-price" class="hidden text-xs line-through text-[var(--ink-secondary)]"></span>
-                            <span id="pm-discount" class="hidden px-2 py-0.5 rounded bg-rose-500/15 text-rose-500 text-[10px] font-bold"></span>
-                        </div>
-
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-[var(--ink-secondary)] block">المقاس</label>
-                            <div id="pm-sizes" class="flex flex-wrap gap-1.5"></div>
-                        </div>
-
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-[var(--ink-secondary)] block">اللون</label>
-                            <div id="pm-colors" class="flex flex-wrap gap-1.5"></div>
-                        </div>
-
-                        <div class="pt-2 border-t border-[var(--line-soft)]">
-                            <p class="text-xs font-bold mb-1">الوصف</p>
-                            <p id="pm-desc" class="text-xs text-[var(--ink-secondary)] leading-relaxed whitespace-pre-line"></p>
-                        </div>
+                    <div class="flex items-baseline gap-2.5 p-3.5 rounded-2xl bg-[var(--bg-muted)] tabular-num">
+                        <span id="pm-price" class="text-xl sm:text-2xl font-bold"></span>
+                        <span id="pm-old-price" class="hidden text-xs line-through text-[var(--ink-secondary)]"></span>
+                        <span id="pm-discount" class="hidden px-2 py-0.5 rounded-md bg-[var(--accent-brass-soft)] text-[var(--accent-brass)] text-[11px] font-bold"></span>
                     </div>
 
-                    <div class="space-y-2.5 pt-3 border-t border-[var(--line-soft)]">
-                        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--bg-muted)]">
-                            <span class="text-xs font-bold">الكمية</span>
-                            <div class="flex items-center gap-3">
-                                <button onclick="stepPmQty(-1)" class="w-7 h-7 rounded-lg bg-[var(--bg-surface)] font-bold cursor-pointer">-</button>
-                                <span id="pm-qty" class="text-xs font-bold w-4 text-center tabular-num">1</span>
-                                <button onclick="stepPmQty(1)" class="w-7 h-7 rounded-lg bg-[var(--bg-surface)] font-bold cursor-pointer">+</button>
-                            </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-[var(--ink-secondary)] block">اختر المقاس</label>
+                        <div id="pm-sizes" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-[var(--ink-secondary)] block">اختر اللون</label>
+                        <div id="pm-colors" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-[var(--line-soft)]">
+                        <p class="text-xs font-bold mb-1">تفاصيل وخامة المنتج</p>
+                        <p id="pm-desc" class="text-xs sm:text-[13px] text-[var(--ink-secondary)] leading-relaxed whitespace-pre-line"></p>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 pt-3 border-t border-[var(--line-soft)]">
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[var(--bg-muted)]">
+                        <span class="text-xs font-bold">الكمية</span>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="stepPmQty(-1)" class="w-7 h-7 rounded-lg bg-[var(--bg-surface)] border border-[var(--line-soft)] font-bold cursor-pointer">-</button>
+                            <span id="pm-qty" class="text-xs font-bold w-5 text-center tabular-num">1</span>
+                            <button type="button" onclick="stepPmQty(1)" class="w-7 h-7 rounded-lg bg-[var(--bg-surface)] border border-[var(--line-soft)] font-bold cursor-pointer">+</button>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button onclick="addPmToCart()" class="action-outline py-2.5 text-xs font-bold cursor-pointer">أضف للسلة</button>
-                            <button onclick="buyPmNow()" class="action-dark py-2.5 text-xs font-bold cursor-pointer">شراء الآن ⚡</button>
-                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="addPmToCart()" class="action-outline py-3 text-xs font-bold cursor-pointer">أضف للسلة</button>
+                        <button type="button" onclick="buyPmNow()" class="action-dark py-3 text-xs font-bold cursor-pointer">شراء الآن ⚡</button>
                     </div>
                 </div>
             </div>
@@ -628,7 +672,6 @@
             </div>
 
             <div class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs">
-                <!-- Settings Bar: Catalog Summary Button + Logo Upload -->
                 <div class="p-3.5 rounded-2xl bg-[var(--bg-muted)] space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[var(--line-soft)]">
                         <div>
@@ -640,7 +683,6 @@
                         </button>
                     </div>
 
-                    <!-- Collapsible Catalog Summary Report -->
                     <div id="catalog-summary-panel" class="hidden rounded-xl bg-[var(--bg-surface)] border border-[var(--line-soft)] p-3.5 space-y-3">
                         <div id="catalog-summary-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-num"></div>
                         <div id="catalog-summary-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[var(--line-soft)] text-[11px]"></div>
@@ -655,23 +697,25 @@
                     </div>
                 </div>
 
-                <!-- Add / Edit Product Form -->
                 <div class="p-3.5 rounded-2xl bg-[var(--bg-muted)] space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <h4 id="adm-form-title" class="font-bold">➕ إضافة منتج جديد</h4>
+                        <div>
+                            <h4 id="adm-form-title" class="font-bold">➕ رفع منتج سريع (تعبئة تلقائية ذكية)</h4>
+                            <p class="text-[11px] text-[var(--ink-secondary)]">اكتب اسم المنتج فقط أو ارفع الصورة وسنكمل المقاسات والألوان والكود تلقائياً</p>
+                        </div>
                         <button type="button" id="adm-cancel-edit" onclick="resetProductForm()" class="hidden px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer">إلغاء</button>
                     </div>
                     <input type="hidden" id="adm-edit-id" value="" />
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" id="adm-name" placeholder="اسم المنتج *" class="field-input" />
-                        <input type="text" id="adm-sku" placeholder="كود المنتج (اختياري)" class="field-input" />
+                        <input type="text" id="adm-name" oninput="autoAssistProductFields()" placeholder="اسم المنتج (مثال: هودي، كوتشي، ساعة) *" class="field-input" />
+                        <input type="text" id="adm-sku" placeholder="كود المنتج (يُنشأ تلقائياً إذا تُرك فارغاً)" class="field-input" />
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         <input type="number" id="adm-price" placeholder="السعر الأساسي (ج.م) *" class="field-input" />
-                        <input type="number" id="adm-discount" placeholder="الخصم %" class="field-input" />
-                        <select id="adm-category" class="field-input cursor-pointer">
+                        <input type="number" id="adm-discount" placeholder="الخصم % (اختياري)" class="field-input" />
+                        <select id="adm-category" onchange="applyCategoryPresetIfEmpty()" class="field-input cursor-pointer">
                             <option value="ملابس">ملابس</option>
                             <option value="أحذية">أحذية</option>
                             <option value="إكسسوارات">إكسسوارات</option>
@@ -679,14 +723,14 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" id="adm-sizes" placeholder="المقاسات (مثال: S / M / L / XL)" class="field-input" />
-                        <input type="text" id="adm-colors" placeholder="الألوان (مثال: أسود / أبيض / بيج)" class="field-input" />
+                        <input type="text" id="adm-sizes" placeholder="المقاسات (تُملأ تلقائياً حسب القسم)" class="field-input" />
+                        <input type="text" id="adm-colors" placeholder="الألوان (تُملأ تلقائياً إذا تُركت فارغة)" class="field-input" />
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div>
                             <label class="block text-[11px] text-[var(--ink-secondary)] mb-1">صورة 1 (رئيسية)</label>
-                            <input type="file" id="adm-img1" accept="image/*" class="field-input p-1 text-[11px]" />
+                            <input type="file" id="adm-img1" accept="image/*" onchange="handleFirstImageAutoTitle(this)" class="field-input p-1 text-[11px]" />
                         </div>
                         <div>
                             <label class="block text-[11px] text-[var(--ink-secondary)] mb-1">صورة 2 (اختياري)</label>
@@ -698,20 +742,18 @@
                         </div>
                     </div>
 
-                    <textarea id="adm-desc" placeholder="وصف المنتج..." rows="2" class="field-input resize-none"></textarea>
+                    <textarea id="adm-desc" placeholder="وصف المنتج (يُجهز تلقائياً إذا تُرك فارغاً)..." rows="2" class="field-input resize-none"></textarea>
 
                     <button type="button" id="adm-save-btn" onclick="saveAdminProduct()" class="action-dark w-full py-2.5 text-xs cursor-pointer">
-                        حفظ ونشر المنتج
+                        نشر المنتج تلقائياً ⚡
                     </button>
                 </div>
 
-                <!-- Products Manager -->
                 <div class="space-y-2">
                     <h4 class="font-bold tabular-num">المنتجات (<span id="adm-prod-total">0</span>)</h4>
                     <div id="adm-products-box" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
                 </div>
 
-                <!-- Orders & Reviews Manager -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="space-y-2">
                         <h4 class="font-bold">الطلبات</h4>
@@ -727,9 +769,6 @@
     </div>
 
     <script>
-        // =========================================================================
-        // CONFIGURATION & FIREBASE INITIALIZATION
-        // =========================================================================
         const ADMIN_PIN = "1695";
         const WHATSAPP_PHONE = "201550795100";
         const ITEMS_PER_PAGE = 12;
@@ -747,12 +786,9 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
         if (db.enablePersistence) {
-            db.enablePersistence({ synchronizeTabs: true }).catch(() => {
-                // Ignore multi-tab or sandboxed storage errors and continue with in-memory/local state
-            });
+            db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
         }
 
-        // Starter catalog so preview renders immediately while syncing with Firestore
         const DEMO_PRODUCTS = [
             {
                 id: "DS-101",
@@ -837,9 +873,6 @@
             { id: "r-3", name: "كريم عادل", rating: 5, comment: "المنتجات مطابقة للصور تماماً وجودة التقفيل عالية." }
         ];
 
-        // =========================================================================
-        // STATE
-        // =========================================================================
         const state = {
             products: [...DEMO_PRODUCTS],
             cart: [],
@@ -853,6 +886,10 @@
             discoverySeed: 1,
             layerStack: [],
             pmProductId: null,
+            pmImages: [],
+            pmImgIndex: 0,
+            pmZoomed: false,
+            pmTouchStartX: 0,
             pmSize: '',
             pmColor: '',
             pmQty: 1,
@@ -864,19 +901,12 @@
             summaryOpen: false
         };
 
-        // =========================================================================
-        // ALGORITHMS: PRICING, TRENDING SCORE, DISCOVERY MIX & IMAGE COMPRESSION
-        // =========================================================================
         function calcFinalPrice(price, discount) {
             const p = Number(price) || 0;
             const d = Number(discount) || 0;
             return d > 0 && d <= 100 ? Math.round(p - (p * d) / 100) : p;
         }
 
-        /**
-         * Smart Trending Score:
-         * Rewards active discounts, multiple product photos, variant clarity, and recent updates.
-         */
         function scoreTrending(product) {
             const discountPts = (Number(product.discount) || 0) * 3.0;
             const photoPts = (product.image2 ? 10 : 0) + (product.image3 ? 6 : 0);
@@ -885,21 +915,12 @@
             return discountPts + photoPts + variantPts + recencyPts;
         }
 
-        /**
-         * Discovery Mix Algorithm:
-         * Deterministic pseudo-random interleaving across categories using discoverySeed
-         * so shoppers discover varied items on each shuffle without clumping.
-         */
         function scoreDiscovery(product, idx) {
             const hash = Math.abs(Math.sin((idx + 1) * 12.9898 + state.discoverySeed * 78.233) * 43758.5453) % 1;
             const catBias = product.category === 'أحذية' ? 0.08 : product.category === 'إكسسوارات' ? 0.06 : 0.04;
             return hash + catBias;
         }
 
-        /**
-         * Client-side Image Compressor:
-         * Scales images down to maxDim (720px) and encodes JPEG so Firestore docs stay compact.
-         */
         function compressImage(file, maxDim = 720, quality = 0.72) {
             return new Promise((resolve, reject) => {
                 if (!file) return resolve("");
@@ -930,9 +951,6 @@
             });
         }
 
-        // =========================================================================
-        // UI HELPERS: TOAST, THEME, LAYERS
-        // =========================================================================
         function showToast(msg, icon = "✦") {
             const el = document.getElementById('toast-notice');
             document.getElementById('toast-message').textContent = msg;
@@ -1003,15 +1021,7 @@
         }
         function openCartLayer() { renderCartBox(); openLayer('cart-layer', 'left'); }
         function openOrdersLayer() { renderOrdersBox(); openLayer('orders-layer', 'left'); }
-        function openZoomView(src) {
-            if (!src) return;
-            document.getElementById('zoom-img').src = src;
-            openLayer('zoom-modal', 'modal');
-        }
 
-        // =========================================================================
-        // STORAGE & FIRESTORE LISTENERS
-        // =========================================================================
         function loadStorage() {
             try { state.cart = JSON.parse(localStorage.getItem('ds_cart_b') || '[]'); } catch (_) { state.cart = []; }
             try { state.orders = JSON.parse(localStorage.getItem('ds_orders_b') || '[]'); } catch (_) { state.orders = []; }
@@ -1126,9 +1136,6 @@
             document.body.removeChild(ta);
         }
 
-        // =========================================================================
-        // RENDERING: TRENDING, CATALOG, SEARCH & REVIEWS
-        // =========================================================================
         function renderAllViews() {
             const metricEl = document.getElementById('catalog-live-metric');
             if (metricEl) metricEl.textContent = `${state.products.length} قطعة متاحة`;
@@ -1276,14 +1283,6 @@
             document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function shuffleDiscoveryMix() {
-            state.discoverySeed += 1;
-            state.sort = 'discovery';
-            document.getElementById('sort-selector').value = 'discovery';
-            renderCatalogGrid();
-            showToast("تم تحديث مزيج الاستكشاف", "🎲");
-        }
-
         function stepCatalogPage(delta) {
             state.page += delta;
             renderCatalogGrid();
@@ -1338,9 +1337,6 @@
             mobDrop.innerHTML = html;
         }
 
-        // =========================================================================
-        // PRODUCT MODAL
-        // =========================================================================
         function openProductModal(id) {
             const p = state.products.find((item) => String(item.id) === String(id));
             if (!p) return;
@@ -1371,9 +1367,23 @@
             }
 
             const imgs = [p.image1, p.image2, p.image3].filter((u) => u && u.length > 4);
-            document.getElementById('pm-main-img').src = imgs[0] || '';
+            state.pmImages = imgs;
+            state.pmImgIndex = 0;
+            state.pmZoomed = false;
+            updatePmStageImage();
+
+            const hasMulti = imgs.length > 1;
+            const prevBtn = document.getElementById('pm-prev-img-btn');
+            const nextBtn = document.getElementById('pm-next-img-btn');
+            if (prevBtn && nextBtn) {
+                prevBtn.classList.toggle('hidden', !hasMulti);
+                prevBtn.classList.toggle('flex', hasMulti);
+                nextBtn.classList.toggle('hidden', !hasMulti);
+                nextBtn.classList.toggle('flex', hasMulti);
+            }
+
             document.getElementById('pm-thumbs').innerHTML = imgs.map((u, i) => `
-                <img src="${u}" onclick="document.getElementById('pm-main-img').src='${u}'" class="w-12 h-12 rounded-lg object-cover cursor-pointer border-2 ${i === 0 ? 'border-[var(--accent-brass)]' : 'border-transparent'} shrink-0" />
+                <img src="${u}" onclick="selectPmPhoto(${i})" class="pm-thumb w-12 h-12 rounded-lg object-cover cursor-pointer border-2 ${i === 0 ? 'border-[var(--accent-brass)]' : 'border-transparent'} shrink-0" />
             `).join('');
 
             const sizes = (p.sizes || 'S / M / L / XL').split('/').map((s) => s.trim()).filter(Boolean);
@@ -1389,6 +1399,54 @@
             `).join('');
 
             openLayer('product-modal', 'modal');
+        }
+
+        function updatePmStageImage() {
+            const imgEl = document.getElementById('pm-main-img');
+            const zoomLabel = document.getElementById('pm-zoom-label');
+            if (!imgEl) return;
+            const activeSrc = state.pmImages[state.pmImgIndex] || '';
+            imgEl.src = activeSrc;
+            imgEl.style.transform = state.pmZoomed ? 'scale(1.65)' : 'scale(1)';
+            imgEl.classList.toggle('cursor-zoom-out', state.pmZoomed);
+            imgEl.classList.toggle('cursor-zoom-in', !state.pmZoomed);
+            if (zoomLabel) zoomLabel.textContent = state.pmZoomed ? 'تصغير الصورة' : 'تكبير الصورة';
+
+            document.querySelectorAll('.pm-thumb').forEach((thumb, idx) => {
+                thumb.classList.toggle('border-[var(--accent-brass)]', idx === state.pmImgIndex);
+                thumb.classList.toggle('border-transparent', idx !== state.pmImgIndex);
+            });
+        }
+
+        function selectPmPhoto(index) {
+            if (!state.pmImages.length) return;
+            const len = state.pmImages.length;
+            state.pmImgIndex = ((index % len) + len) % len;
+            state.pmZoomed = false;
+            updatePmStageImage();
+        }
+
+        function stepPmPhoto(delta) {
+            selectPmPhoto(state.pmImgIndex + delta);
+        }
+
+        function togglePmStageZoom() {
+            state.pmZoomed = !state.pmZoomed;
+            updatePmStageImage();
+        }
+
+        function handlePmTouchStart(ev) {
+            if (ev.touches && ev.touches.length > 0) {
+                state.pmTouchStartX = ev.touches[0].clientX;
+            }
+        }
+
+        function handlePmTouchEnd(ev) {
+            if (!ev.changedTouches || ev.changedTouches.length === 0 || state.pmZoomed) return;
+            const diffX = ev.changedTouches[0].clientX - state.pmTouchStartX;
+            if (Math.abs(diffX) > 45 && state.pmImages.length > 1) {
+                stepPmPhoto(diffX > 0 ? 1 : -1);
+            }
         }
 
         function pickPmOption(type, val, btn) {
@@ -1423,9 +1481,6 @@
             openCheckoutLayer();
         }
 
-        // =========================================================================
-        // CART, SHIPPING & WHATSAPP CHECKOUT
-        // =========================================================================
         function quickAddToCart(id) {
             const p = state.products.find((item) => String(item.id) === String(id));
             if (!p) return;
@@ -1456,9 +1511,6 @@
             saveCartStorage();
         }
 
-        /**
-         * Computes the discounted cart subtotal across all items and quantities.
-         */
         function getCartSubtotal() {
             return state.cart.reduce((sum, item) => {
                 const unitPrice = calcFinalPrice(item.product?.price, item.product?.discount);
@@ -1632,9 +1684,6 @@
             `).join('');
         }
 
-        // =========================================================================
-        // CUSTOMER REVIEWS & SECRET ADMIN ACCESS
-        // =========================================================================
         function chooseStarRating(rating) {
             state.starRating = Math.min(5, Math.max(1, Number(rating) || 5));
             document.querySelectorAll('#star-selector button').forEach((btn) => {
@@ -1754,77 +1803,71 @@
             }
         }
 
-        /**
-         * Toggles and renders the loaded products summary analyzer inside Settings.
-         */
         function toggleCatalogSummary() {
             state.summaryOpen = !state.summaryOpen;
             const panel = document.getElementById('catalog-summary-panel');
+            if (!panel) return;
             panel.classList.toggle('hidden', !state.summaryOpen);
             if (state.summaryOpen) {
                 renderCatalogSummaryReport();
+                showToast("تم تحديث ملخص المنتجات المحمّلة");
             }
         }
 
         function renderCatalogSummaryReport() {
-            const list = state.products;
+            const kpisBox = document.getElementById('catalog-summary-kpis');
+            const breakdownBox = document.getElementById('catalog-summary-breakdown');
+            if (!kpisBox || !breakdownBox) return;
+
+            const list = state.products || [];
             const totalItems = list.length;
             const discountedItems = list.filter((p) => Number(p.discount) > 0);
             const totalValue = list.reduce((sum, p) => sum + calcFinalPrice(p.price, p.discount), 0);
             const avgPrice = totalItems > 0 ? Math.round(totalValue / totalItems) : 0;
-            const multiPhotoCount = list.filter((p) => Boolean(p.image2 && p.image2.length > 4)).length;
 
-            // Category counts
-            const catMap = {};
+            const byCat = {};
             list.forEach((p) => {
-                const c = p.category || 'غير مصنف';
-                catMap[c] = (catMap[c] || 0) + 1;
+                const cat = p.category || 'غير مصنف';
+                byCat[cat] = (byCat[cat] || 0) + 1;
             });
 
-            // Top 3 by Smart Trending Score
-            const topRanked = [...list].sort((a, b) => scoreTrending(b) - scoreTrending(a)).slice(0, 3);
+            const topTrending = [...list].sort((a, b) => scoreTrending(b) - scoreTrending(a)).slice(0, 3);
 
-            document.getElementById('catalog-summary-kpis').innerHTML = `
+            kpisBox.innerHTML = `
                 <div class="p-2.5 rounded-lg bg-[var(--bg-muted)]">
                     <span class="text-[10px] text-[var(--ink-secondary)] block">إجمالي المنتجات</span>
-                    <span class="text-sm font-bold">${totalItems}</span>
+                    <strong class="text-sm font-bold">${totalItems}</strong>
                 </div>
                 <div class="p-2.5 rounded-lg bg-[var(--bg-muted)]">
                     <span class="text-[10px] text-[var(--ink-secondary)] block">منتجات بخصم</span>
-                    <span class="text-sm font-bold text-[var(--accent-brass)]">${discountedItems.length}</span>
+                    <strong class="text-sm font-bold text-[var(--accent-brass)]">${discountedItems.length}</strong>
                 </div>
                 <div class="p-2.5 rounded-lg bg-[var(--bg-muted)]">
                     <span class="text-[10px] text-[var(--ink-secondary)] block">متوسط السعر</span>
-                    <span class="text-sm font-bold">${avgPrice} ج.م</span>
+                    <strong class="text-sm font-bold">${avgPrice} ج.م</strong>
                 </div>
                 <div class="p-2.5 rounded-lg bg-[var(--bg-muted)]">
-                    <span class="text-[10px] text-[var(--ink-secondary)] block">صور متعددة</span>
-                    <span class="text-sm font-bold">${multiPhotoCount} / ${totalItems}</span>
+                    <span class="text-[10px] text-[var(--ink-secondary)] block">قيمة الكتالوج</span>
+                    <strong class="text-sm font-bold">${totalValue} ج.م</strong>
                 </div>
             `;
 
-            const catHtml = Object.entries(catMap).map(([cat, cnt]) => `
-                <div class="flex items-center justify-between py-1 border-b border-[var(--line-soft)] last:border-none">
-                    <span class="font-semibold">${escapeHtml(cat)}</span>
-                    <span class="font-bold tabular-num">${cnt} منتج</span>
-                </div>
-            `).join('') || `<p class="text-[var(--ink-secondary)]">لا توجد بيانات</p>`;
+            const catLines = Object.keys(byCat).length > 0
+                ? Object.entries(byCat).map(([cat, cnt]) => `<div class="flex justify-between py-0.5"><span>${escapeHtml(cat)}</span><strong>${cnt} منتج</strong></div>`).join('')
+                : `<p class="text-[var(--ink-secondary)]">لا توجد منتجات</p>`;
 
-            const topHtml = topRanked.map((p, idx) => `
-                <div class="flex items-center justify-between py-1 border-b border-[var(--line-soft)] last:border-none">
-                    <span class="truncate ml-2">${idx + 1}. ${escapeHtml(p.name)}</span>
-                    <span class="font-bold text-[var(--accent-brass)] tabular-num shrink-0">${calcFinalPrice(p.price, p.discount)} ج.م</span>
-                </div>
-            `).join('') || `<p class="text-[var(--ink-secondary)]">لا توجد منتجات</p>`;
+            const topLines = topTrending.length > 0
+                ? topTrending.map((p, idx) => `<div class="flex justify-between gap-2 py-0.5 truncate"><span>${idx + 1}. ${escapeHtml(p.name)}</span><strong class="shrink-0">${calcFinalPrice(p.price, p.discount)} ج.م</strong></div>`).join('')
+                : `<p class="text-[var(--ink-secondary)]">لا توجد بيانات</p>`;
 
-            document.getElementById('catalog-summary-breakdown').innerHTML = `
-                <div>
-                    <p class="font-bold mb-1.5 text-[var(--ink-secondary)]">توزيع الأقسام</p>
-                    ${catHtml}
+            breakdownBox.innerHTML = `
+                <div class="space-y-1">
+                    <p class="font-bold text-[var(--ink-secondary)]">توزيع الأقسام</p>
+                    ${catLines}
                 </div>
-                <div>
-                    <p class="font-bold mb-1.5 text-[var(--ink-secondary)]">الأعلى في ترتيب الرواج الذكي</p>
-                    ${topHtml}
+                <div class="space-y-1">
+                    <p class="font-bold text-[var(--ink-secondary)]">الأعلى رواجاً حالياً</p>
+                    ${topLines}
                 </div>
             `;
         }
@@ -1832,32 +1875,105 @@
         async function uploadStoreLogo() {
             const file = document.getElementById('adm-logo-file').files[0];
             if (!file) {
-                showToast("اختر ملف صورة أولاً", "⚠️");
+                showToast("اختر صورة للشعار أولاً", "⚠️");
                 return;
             }
             try {
-                showToast("جاري ضغط الشعار...", "⏳");
-                const compressed = await compressImage(file, 300, 0.8);
+                showToast("جاري ضغط وحفظ الشعار...", "⏳");
+                const compressed = await compressImage(file, 320, 0.8);
                 document.getElementById('brand-logo-img').src = compressed;
                 document.getElementById('footer-logo-img').src = compressed;
                 document.getElementById('adm-logo-file').value = '';
-                showToast("تم تحديث الشعار");
-                db.collection("settings").doc("store_logo").set({ url: compressed }, { merge: true }).catch(() => {});
+                showToast("تم تحديث شعار المتجر");
+                db.collection("settings").doc("store_logo").set({ url: compressed }).catch(() => {});
             } catch (err) {
-                showToast(err.message || "تعذر تحديث الشعار", "⚠️");
+                showToast(err.message || "فشل رفع الشعار", "⚠️");
             }
+        }
+
+        function inferCategoryFromName(nameText) {
+            const low = String(nameText || '').toLowerCase();
+            if (low.includes('حذاء') || low.includes('كوتشي') || low.includes('سنيكر') || low.includes('شوز') || low.includes('shoe') || low.includes('sneaker')) {
+                return 'أحذية';
+            }
+            if (low.includes('ساعة') || low.includes('كاب') || low.includes('نظارة') || low.includes('حزام') || low.includes('محفظة') || low.includes('إكسسوار')) {
+                return 'إكسسوارات';
+            }
+            return 'ملابس';
+        }
+
+        function defaultSizesForCategory(cat) {
+            if (cat === 'أحذية') return '41 / 42 / 43 / 44 / 45';
+            if (cat === 'إكسسوارات') return 'مقاس موحد';
+            return 'S / M / L / XL';
+        }
+
+        function autoAssistProductFields() {
+            const nameInput = document.getElementById('adm-name');
+            const catSelect = document.getElementById('adm-category');
+            const sizesInput = document.getElementById('adm-sizes');
+            const colorsInput = document.getElementById('adm-colors');
+            const descInput = document.getElementById('adm-desc');
+            const skuInput = document.getElementById('adm-sku');
+            const editId = document.getElementById('adm-edit-id').value.trim();
+
+            const rawName = nameInput.value.trim();
+            if (!rawName) return;
+
+            if (!editId) {
+                const inferredCat = inferCategoryFromName(rawName);
+                catSelect.value = inferredCat;
+            }
+            if (!sizesInput.value.trim()) {
+                sizesInput.value = defaultSizesForCategory(catSelect.value);
+            }
+            if (!colorsInput.value.trim()) {
+                colorsInput.value = 'أسود / أبيض';
+            }
+            if (!descInput.value.trim()) {
+                descInput.value = `${rawName} — خامة مختارة بعناية ومناسبة للاستخدام اليومي مع إمكانية المعاينة عند الاستلام.`;
+            }
+            if (!editId && !skuInput.value.trim()) {
+                skuInput.value = 'DS-' + Math.floor(1000 + Math.random() * 9000);
+            }
+        }
+
+        function applyCategoryPresetIfEmpty() {
+            const cat = document.getElementById('adm-category').value;
+            const sizesInput = document.getElementById('adm-sizes');
+            if (!sizesInput.dataset.manual || !sizesInput.value.trim()) {
+                sizesInput.value = defaultSizesForCategory(cat);
+            }
+        }
+
+        function handleFirstImageAutoTitle(inputEl) {
+            const file = inputEl?.files?.[0];
+            if (!file) return;
+            const nameInput = document.getElementById('adm-name');
+            if (!nameInput.value.trim()) {
+                const cleaned = file.name
+                    .replace(/\.[^/.]+$/, '')
+                    .replace(/[_-]+/g, ' ')
+                    .trim();
+                if (cleaned) {
+                    nameInput.value = cleaned;
+                }
+            }
+            autoAssistProductFields();
         }
 
         async function saveAdminProduct() {
             const editId = document.getElementById('adm-edit-id').value.trim();
+            autoAssistProductFields();
+
             const name = document.getElementById('adm-name').value.trim();
             const skuVal = document.getElementById('adm-sku').value.trim();
             const price = Number(document.getElementById('adm-price').value);
             const discount = Number(document.getElementById('adm-discount').value) || 0;
             const category = document.getElementById('adm-category').value;
-            const sizes = document.getElementById('adm-sizes').value.trim() || "S / M / L / XL";
+            const sizes = document.getElementById('adm-sizes').value.trim() || defaultSizesForCategory(category);
             const colors = document.getElementById('adm-colors').value.trim() || "أسود / أبيض";
-            const desc = document.getElementById('adm-desc').value.trim();
+            const desc = document.getElementById('adm-desc').value.trim() || `${name} — جودة عالية ومعاينة عند الاستلام.`;
 
             const f1 = document.getElementById('adm-img1').files[0];
             const f2 = document.getElementById('adm-img2').files[0];
@@ -1871,17 +1987,14 @@
             const pid = editId || skuVal || ("DS-" + Date.now().toString().slice(-5));
             const existing = state.products.find((p) => String(p.id) === String(pid)) || {};
 
-            if (!f1 && !existing.image1) {
-                showToast("اختر الصورة الرئيسية للمنتج", "⚠️");
-                return;
-            }
-
             const saveBtn = document.getElementById('adm-save-btn');
             saveBtn.disabled = true;
-            showToast("جاري ضغط الصور وحفظ المنتج...", "⏳");
+            showToast("جاري ضغط الصور وحفظ المنتج تلقائياً...", "⏳");
 
             try {
-                const img1 = f1 ? await compressImage(f1) : existing.image1;
+                const img1 = f1
+                    ? await compressImage(f1)
+                    : (existing.image1 || `https://placehold.co/600x750/191c22/f4f3ef?text=${encodeURIComponent(name.slice(0, 18))}`);
                 const img2 = f2 ? await compressImage(f2) : (existing.image2 || "");
                 const img3 = f3 ? await compressImage(f3) : (existing.image3 || "");
 
@@ -1908,7 +2021,7 @@
                 renderAllViews();
                 if (state.summaryOpen) renderCatalogSummaryReport();
                 resetProductForm();
-                showToast("تم حفظ ونشر المنتج");
+                showToast("تم نشر المنتج تلقائياً ⚡");
 
                 db.collection("products").doc(String(pid)).set(docData, { merge: true }).catch(() => {});
             } catch (err) {
@@ -1940,8 +2053,8 @@
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
-            document.getElementById('adm-form-title').textContent = "➕ إضافة منتج جديد";
-            document.getElementById('adm-save-btn').textContent = "حفظ ونشر المنتج";
+            document.getElementById('adm-form-title').textContent = "➕ رفع منتج سريع (تعبئة تلقائية ذكية)";
+            document.getElementById('adm-save-btn').textContent = "نشر المنتج تلقائياً ⚡";
             document.getElementById('adm-cancel-edit').classList.add('hidden');
         }
 
@@ -2036,9 +2149,6 @@
             db.collection("store_reviews").doc(String(id)).delete().catch(() => {});
         }
 
-        // =========================================================================
-        // ESCAPE UTILITIES & BOOTSTRAP
-        // =========================================================================
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
